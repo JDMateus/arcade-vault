@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reference material (CDN React prototype), not part of the app.
+    "references/**",
   ]),
 ]);
 

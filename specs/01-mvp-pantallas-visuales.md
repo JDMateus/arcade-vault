@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual de Arcade Vault
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** —
 > **Fecha:** 2026-12-17
 > **Objetivo:** Portar a Next.js App Router las cinco pantallas de `references/templates/` (Biblioteca, Detalle, Reproductor, Acceso y Salón de la Fama) como interfaz estática con datos mock, sin juegos ni autenticación reales.
@@ -108,7 +108,7 @@ Estilos: se reutilizan las clases de `app/styles/arcade-vault.css` (port ya exis
 
 1. Crear `lib/games.ts` y `lib/scores.ts` con tipos y datos portados de `data.jsx`. Verificar: `npx tsc --noEmit` sin errores.
 2. Crear `components/nav.tsx` y `components/footer.tsx`. Actualizar `app/layout.tsx` para renderizar `Nav`, `<main className="av-main">{children}</main>` y footer. Verificar: `npm run dev`, el nav se ve en `/` y el menú móvil abre/cierra bajo 840 px.
-3. Reemplazar `app/page.tsx` por la Biblioteca usando `components/library.tsx` y `components/game-card.tsx`. Cada tarjeta y su botón JUGAR enlazan a `/juegos/[id]`. Verificar: buscar "ca" deja solo CAÍDA; chip SHOOTER deja 2 juegos.
+3. Reemplazar `app/page.tsx` por la Biblioteca usando `components/library.tsx` y `components/game-card.tsx`. Cada tarjeta y su botón JUGAR enlazan a `/juegos/[id]`. Verificar: buscar "ca" deja CAÍDA y ROCAS; chip SHOOTER deja 2 juegos.
 4. Crear `app/juegos/[id]/page.tsx` y `components/leaderboard.tsx` con `generateStaticParams` sobre `GAMES` y `notFound()` si `getGame` devuelve `undefined`. Verificar: `/juegos/caida` muestra detalle y 10 filas.
 5. Crear `app/not-found.tsx` temático con botón a `/`. Verificar: `/juegos/xyz` y `/nada` muestran la 404 temática.
 6. Crear `app/juegos/[id]/jugar/page.tsx` con HUD estático (Jugador `INVITADO`, Puntuación `0`, Vidas `♥ ♥ ♥`, Nivel `01`), CRT y arena decorativa. PAUSA y FIN deshabilitados; SALIR enlaza a `/juegos/[id]`. Verificar: no hay temporizadores ni modal.
@@ -118,27 +118,27 @@ Estilos: se reutilizan las clases de `app/styles/arcade-vault.css` (port ya exis
 
 ## Criterios de aceptación
 
-- [ ] `npm run build` termina sin errores ni warnings de Cache Components.
-- [ ] `npm run lint` termina sin errores.
-- [ ] La consola del navegador no muestra errores ni warnings de hidratación en ninguna de las cinco rutas.
-- [ ] `/` muestra 8 tarjetas en el mismo orden que `data.jsx`.
-- [ ] Escribir "ca" en el buscador deja únicamente la tarjeta CAÍDA.
-- [ ] El chip SHOOTER muestra exactamente INVASORES y ROCAS.
-- [ ] Una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
-- [ ] Clic en una tarjeta navega a `/juegos/<id>` de ese juego.
-- [ ] `/juegos/caida` muestra título, descripción larga, stat-strip y 10 filas de leaderboard.
-- [ ] "JUGAR AHORA" navega a `/juegos/<id>/jugar`; "VOLVER AL VAULT" navega a `/`.
-- [ ] El reproductor muestra HUD con valores fijos y la puntuación no cambia tras 5 segundos.
-- [ ] PAUSA y FIN no producen ningún cambio visual; SALIR navega a `/juegos/<id>`.
-- [ ] En `/acceso`, la pestaña CREAR CUENTA muestra el campo "Correo electrónico" e INICIAR SESIÓN lo oculta.
-- [ ] Enviar el formulario o pulsar "JUGAR COMO INVITADO" navega a `/` y no escribe nada en `localStorage`.
-- [ ] El nav muestra siempre "Iniciar Sesión" y enlaza a `/acceso`.
-- [ ] `/salon` sin parámetro selecciona BLOQUE BUSTER; `/salon?juego=rocas` selecciona ROCAS.
-- [ ] El podio muestra los puestos 1–3 y la tabla 12 filas para el juego seleccionado.
-- [ ] El enlace activo del nav es "Biblioteca" en `/`, `/juegos/*` y "Salón de la Fama" en `/salon`.
-- [ ] `/juegos/no-existe` y `/juegos/no-existe/jugar` muestran la 404 temática.
-- [ ] Bajo 840 px de ancho, los enlaces del nav se ocultan y la hamburguesa abre el panel móvil.
-- [ ] Comparadas lado a lado con `references/templates/Arcade Vault.html`, las cinco pantallas coinciden en textos, colores y disposición.
+- [x] `npm run build` termina sin errores ni warnings de Cache Components.
+- [x] `npm run lint` termina sin errores.
+- [x] La consola del navegador no muestra errores ni warnings de hidratación en ninguna de las cinco rutas.
+- [x] `/` muestra 8 tarjetas en el mismo orden que `data.jsx`.
+- [x] Escribir "ca" en el buscador deja únicamente las tarjetas CAÍDA y ROCAS (filtro "contiene", como la plantilla).
+- [x] El chip SHOOTER muestra exactamente INVASORES y ROCAS.
+- [x] Una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
+- [x] Clic en una tarjeta navega a `/juegos/<id>` de ese juego.
+- [x] `/juegos/caida` muestra título, descripción larga, stat-strip y 10 filas de leaderboard.
+- [x] "JUGAR AHORA" navega a `/juegos/<id>/jugar`; "VOLVER AL VAULT" navega a `/`.
+- [x] El reproductor muestra HUD con valores fijos y la puntuación no cambia tras 5 segundos.
+- [x] PAUSA y FIN no producen ningún cambio visual; SALIR navega a `/juegos/<id>`.
+- [x] En `/acceso`, la pestaña CREAR CUENTA muestra el campo "Correo electrónico" e INICIAR SESIÓN lo oculta.
+- [x] Enviar el formulario o pulsar "JUGAR COMO INVITADO" navega a `/` y no escribe nada en `localStorage`.
+- [x] El nav muestra siempre "Iniciar Sesión" y enlaza a `/acceso`.
+- [x] `/salon` sin parámetro selecciona BLOQUE BUSTER; `/salon?juego=rocas` selecciona ROCAS.
+- [x] El podio muestra los puestos 1–3 y la tabla 12 filas para el juego seleccionado.
+- [x] El enlace activo del nav es "Biblioteca" en `/`, `/juegos/*` y "Salón de la Fama" en `/salon`.
+- [x] `/juegos/no-existe` y `/juegos/no-existe/jugar` muestran la 404 temática.
+- [x] Bajo 840 px de ancho, los enlaces del nav se ocultan y la hamburguesa abre el panel móvil.
+- [x] Comparadas lado a lado con `references/templates/Arcade Vault.html`, las cinco pantallas coinciden en textos, colores y disposición.
 
 ## Decisiones
 
@@ -157,6 +157,10 @@ Estilos: se reutilizan las clases de `app/styles/arcade-vault.css` (port ya exis
 - **Sí:** `notFound()` con `app/not-found.tsx` temático y `generateStaticParams` para los 8 juegos.
 - **Sí:** semillas de `seededScores` idénticas a la plantilla. Permite comparar pantallas lado a lado.
 - **Sí:** fuentes vía `next/font` (ya configurado en `app/layout.tsx`) en lugar del `<link>` a Google Fonts de la plantilla.
+- **Sí:** enlace activo del nav con `useSelectedLayoutSegment()` (primer segmento de la URL). Directo y no necesita `<Suspense>`.
+- **No:** `a:active` en CSS. Es el estado de "pulsado", no la página actual.
+- **Sí:** `export const instant = false` en `/juegos/[id]`, `/juegos/[id]/jugar` y `/salon`, leyendo `params`/`searchParams` directamente. Menos código y más legible.
+- **No:** `<Suspense>` y carcasas de carga para datos mock síncronos. No aportan nada en este MVP.
 
 ## Riesgos
 
