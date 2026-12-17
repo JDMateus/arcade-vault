@@ -1,6 +1,6 @@
 # SPEC 02 — Homepage (landing) de Arcade Vault
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-17
 > **Objetivo:** Portar a `/` la landing de `references/templates/home-about/home.jsx` como página estática con datos mock, moviendo la Biblioteca a `/biblioteca`.
@@ -139,30 +139,30 @@ Enlaces de la landing:
 
 ## Criterios de aceptación
 
-- [ ] `npm run build` termina sin errores ni warnings de Cache Components.
-- [ ] `npm run lint` termina sin errores.
-- [ ] La consola del navegador no muestra errores ni warnings de hidratación en `/`, `/biblioteca` y `/acceso?modo=registro`.
-- [ ] `/` muestra la landing con las siete secciones en el orden del Alcance.
-- [ ] El hero muestra 8 siluetas animadas y las tres líneas "EL ARCADE / CLÁSICO ESTÁ / DE VUELTA".
-- [ ] La sección `// 01` muestra 4 tarjetas y la de "JUEGOS CLÁSICOS" no menciona Arkanoid, Tetris ni Snake.
-- [ ] El primer stat muestra "8 JUEGOS".
-- [ ] El rail muestra exactamente BLOQUE BUSTER, CAÍDA, SERPENTINA, GLOTÓN, INVASORES y ROCAS, en ese orden.
-- [ ] Clic en una mini-card navega a `/juegos/<id>` de ese juego.
-- [ ] EXPLORAR JUEGOS, VER TODOS LOS JUEGOS e INSERTAR MONEDA navegan a `/biblioteca`.
-- [ ] CREAR CUENTA y EMPEZAR GRATIS navegan a `/acceso?modo=registro` y la pestaña CREAR CUENTA aparece activa.
-- [ ] `/acceso` sin parámetro abre en INICIAR SESIÓN.
-- [ ] VER SALÓN → navega a `/salon`.
-- [ ] El ticker muestra 7 filas y la primera es `NEONFOX ▸ Caída +184.220 hace 2 min`.
-- [ ] El top muestra 5 filas; la primera es `#01 NEONFOX 312.840` con barra al 100 %.
-- [ ] Las secciones 2–7 empiezan ocultas y aparecen al entrar en pantalla.
-- [ ] Con `prefers-reduced-motion: reduce` todas las secciones se ven sin animación.
-- [ ] `/biblioteca` funciona igual que la Biblioteca de SPEC 01 (búsqueda "ca" → CAÍDA y ROCAS; chip SHOOTER → INVASORES y ROCAS).
-- [ ] El nav muestra Inicio, Biblioteca y Salón de la Fama; no muestra "Acerca de".
-- [ ] Enlace activo: Inicio en `/`; Biblioteca en `/biblioteca` y `/juegos/*`; Salón en `/salon`.
-- [ ] VOLVER AL VAULT (detalle y 404) y VOLVER A LA BIBLIOTECA (salón) navegan a `/biblioteca`.
-- [ ] Enviar el formulario de acceso o JUGAR COMO INVITADO navega a `/biblioteca`.
-- [ ] Bajo 840 px el panel móvil lista Inicio, Biblioteca, Salón de la Fama e Iniciar Sesión.
-- [ ] Comparada lado a lado con `references/templates/home-about/arcade-vault-standalone.html`, la landing coincide en colores y disposición (salvo los textos adaptados).
+- [x] `npm run build` termina sin errores ni warnings de Cache Components.
+- [x] `npm run lint` termina sin errores.
+- [x] La consola del navegador no muestra errores ni warnings de hidratación en `/`, `/biblioteca` y `/acceso?modo=registro`.
+- [x] `/` muestra la landing con las siete secciones en el orden del Alcance.
+- [x] El hero muestra 8 siluetas animadas y las tres líneas "EL ARCADE / CLÁSICO ESTÁ / DE VUELTA".
+- [x] La sección `// 01` muestra 4 tarjetas y la de "JUEGOS CLÁSICOS" no menciona Arkanoid, Tetris ni Snake.
+- [x] El primer stat muestra "8 JUEGOS".
+- [x] El rail muestra exactamente BLOQUE BUSTER, CAÍDA, SERPENTINA, GLOTÓN, INVASORES y ROCAS, en ese orden.
+- [x] Clic en una mini-card navega a `/juegos/<id>` de ese juego.
+- [x] EXPLORAR JUEGOS, VER TODOS LOS JUEGOS e INSERTAR MONEDA navegan a `/biblioteca`.
+- [x] CREAR CUENTA y EMPEZAR GRATIS navegan a `/acceso?modo=registro` y la pestaña CREAR CUENTA aparece activa.
+- [x] `/acceso` sin parámetro abre en INICIAR SESIÓN.
+- [x] VER SALÓN → navega a `/salon`.
+- [x] El ticker muestra 7 filas y la primera es `NEONFOX ▸ Caída +184.220 hace 2 min`.
+- [x] El top muestra 5 filas; la primera es `#01 NEONFOX 312.840` con barra al 100 %.
+- [x] Las secciones 2–7 empiezan ocultas y aparecen al entrar en pantalla.
+- [x] Con `prefers-reduced-motion: reduce` todas las secciones se ven sin animación.
+- [x] `/biblioteca` funciona igual que la Biblioteca de SPEC 01 (búsqueda "ca" → CAÍDA y ROCAS; chip SHOOTER → INVASORES y ROCAS).
+- [x] El nav muestra Inicio, Biblioteca y Salón de la Fama; no muestra "Acerca de".
+- [x] Enlace activo: Inicio en `/`; Biblioteca en `/biblioteca` y `/juegos/*`; Salón en `/salon`.
+- [x] VOLVER AL VAULT (detalle y 404) y VOLVER A LA BIBLIOTECA (salón) navegan a `/biblioteca`.
+- [x] Enviar el formulario de acceso o JUGAR COMO INVITADO navega a `/biblioteca`.
+- [x] Bajo 840 px el panel móvil lista Inicio, Biblioteca, Salón de la Fama e Iniciar Sesión.
+- [x] Comparada lado a lado con `references/templates/home-about/arcade-vault-standalone.html`, la landing coincide en colores y disposición (salvo los textos adaptados).
 
 ## Decisiones
 

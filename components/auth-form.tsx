@@ -3,14 +3,14 @@
 import { useRouter } from 'next/navigation';
 import { useState, type SubmitEvent } from 'react';
 
-type Tab = 'in' | 'up';
+export type AuthTab = 'in' | 'up';
 
-export function AuthForm() {
+export function AuthForm({ initialTab = 'in' }: { initialTab?: AuthTab }) {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>('in');
+  const [tab, setTab] = useState<AuthTab>(initialTab);
 
   // Acceso solo visual: no se guarda nada, solo se vuelve a la Biblioteca.
-  const enter = () => router.push('/');
+  const enter = () => router.push('/biblioteca');
   const submit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     enter();
