@@ -9,7 +9,8 @@ export function Nav() {
   const segment = useSelectedLayoutSegment();
   const [open, setOpen] = useState(false);
 
-  const section = segment === null || segment === "juegos" ? "biblioteca" : segment;
+  const section =
+    segment === null ? "inicio" : segment === "juegos" ? "biblioteca" : segment;
   const cls = (name: string) => (section === name ? "active" : undefined);
   const close = () => setOpen(false);
 
@@ -23,7 +24,10 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={cls("biblioteca")} onClick={close}>
+          <Link href="/" className={cls("inicio")} onClick={close}>
+            Inicio
+          </Link>
+          <Link href="/biblioteca" className={cls("biblioteca")} onClick={close}>
             Biblioteca
           </Link>
           <Link href="/salon" className={cls("salon")} onClick={close}>
@@ -54,7 +58,10 @@ export function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
-        <Link href="/" className={cls("biblioteca")} onClick={close}>
+        <Link href="/" className={cls("inicio")} onClick={close}>
+          Inicio
+        </Link>
+        <Link href="/biblioteca" className={cls("biblioteca")} onClick={close}>
           Biblioteca
         </Link>
         <Link href="/salon" className={cls("salon")} onClick={close}>

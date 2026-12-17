@@ -10,7 +10,7 @@ export default function NotFound() {
       <p style={{ margin: "24px auto 32px", maxWidth: "48ch", color: "var(--ink-dim)" }}>
         La página que buscas no está en el vault. Vuelve a la biblioteca y elige otro juego.
       </p>
-      <Link href="/" className="btn lg">
+      <Link href="/biblioteca" className="btn lg">
         VOLVER AL VAULT
       </Link>
     </section>
