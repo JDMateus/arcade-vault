@@ -50,84 +50,88 @@ export function ContactForm() {
     <form
       className={'contact-form' + (shake ? ' shake' : '')}
       onSubmit={onSubmit}
-      noValidate>
+      noValidate
+    >
       {result.status === 'idle' && (
         <>
-          <div className='field'>
-            <label htmlFor='contact-name'>NOMBRE</label>
+          <div className="field">
+            <label htmlFor="contact-name">NOMBRE</label>
             <input
-              id='contact-name'
-              name='name'
+              id="contact-name"
+              name="name"
               value={form.name}
               maxLength={CONTACT_LIMITS.name}
-              onChange={e => setForm({ ...form, name: e.target.value })}
-              placeholder='px_kai'
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              placeholder="px_kai"
             />
           </div>
-          <div className='field'>
-            <label htmlFor='contact-email'>CORREO ELECTRÓNICO</label>
+          <div className="field">
+            <label htmlFor="contact-email">CORREO ELECTRÓNICO</label>
             <input
-              id='contact-email'
-              name='email'
-              type='email'
+              id="contact-email"
+              name="email"
+              type="email"
               value={form.email}
               maxLength={CONTACT_LIMITS.email}
-              onChange={e => setForm({ ...form, email: e.target.value })}
-              placeholder='jugador@vault.gg'
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              placeholder="jugador@vault.gg"
             />
           </div>
-          <div className='field'>
-            <label htmlFor='contact-msg'>MENSAJE</label>
+          <div className="field">
+            <label htmlFor="contact-msg">MENSAJE</label>
             <textarea
-              id='contact-msg'
-              name='msg'
+              id="contact-msg"
+              name="msg"
               rows={5}
               value={form.msg}
               maxLength={CONTACT_LIMITS.msg}
-              onChange={e => setForm({ ...form, msg: e.target.value })}
-              placeholder='Cuéntanos qué tienes en mente…'></textarea>
+              onChange={(e) => setForm({ ...form, msg: e.target.value })}
+              placeholder="Cuéntanos qué tienes en mente…"
+            ></textarea>
           </div>
           {/* Honeypot: invisible para personas; si llega relleno, es un bot. */}
-          <div className='contact-hp' aria-hidden='true'>
-            <label htmlFor='contact-website'>WEBSITE</label>
+          <div className="contact-hp" aria-hidden="true">
+            <label htmlFor="contact-website">WEBSITE</label>
             <input
-              id='contact-website'
-              name='website'
-              type='text'
+              id="contact-website"
+              name="website"
+              type="text"
               tabIndex={-1}
-              autoComplete='off'
+              autoComplete="off"
             />
           </div>
           <button
-            className='btn xl press'
-            type='submit'
+            className="btn xl press"
+            type="submit"
             disabled={pending}
-            style={{ width: '100%' }}>
+            style={{ width: '100%' }}
+          >
             {pending ? '▶ TRANSMITIENDO…' : '▶  ENVIAR MENSAJE'}
           </button>
         </>
       )}
 
       {result.status === 'success' && (
-        <div className='terminal-success' role='status'>
+        <div className="terminal-success" role="status">
           <TermBar />
-          <div className='term-body'>
-            <div className='line'>
-              <span className='prompt'>vault@arcade:~$</span> ./send_message
+          <div className="term-body">
+            <div className="line">
+              <span className="prompt">vault@arcade:~$</span> ./send_message
               --to=team
             </div>
-            <div className='line dim'>[OK] Conectando con servidor…</div>
-            <div className='line dim'>[OK] Validando contenido…</div>
-            <div className='line dim'>[OK] Transmitiendo paquete…</div>
-            <div className='line success'>
+            <div className="line dim">[OK] Conectando con servidor…</div>
+            <div className="line dim">[OK] Validando contenido…</div>
+            <div className="line dim">[OK] Transmitiendo paquete…</div>
+            <div className="line success">
               &gt; MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS,{' '}
-              {result.name.toUpperCase()}.<span className='caret'>_</span>
+              {result.name.toUpperCase()}.<span className="caret">_</span>
             </div>
             <div style={{ marginTop: 18 }}>
               <button
-                className='btn ghost'
-                type='button'
-                onClick={() => reset(EMPTY)}>
+                className="btn ghost"
+                type="button"
+                onClick={() => reset(EMPTY)}
+              >
                 ENVIAR OTRO MENSAJE
               </button>
             </div>
@@ -136,26 +140,27 @@ export function ContactForm() {
       )}
 
       {result.status === 'error' && (
-        <div className='terminal-success terminal-error' role='alert'>
+        <div className="terminal-success terminal-error" role="alert">
           <TermBar />
-          <div className='term-body'>
-            <div className='line'>
-              <span className='prompt'>vault@arcade:~$</span> ./send_message
+          <div className="term-body">
+            <div className="line">
+              <span className="prompt">vault@arcade:~$</span> ./send_message
               --to=team
             </div>
-            <div className='line dim'>[OK] Conectando con servidor…</div>
-            <div className='line err'>
+            <div className="line dim">[OK] Conectando con servidor…</div>
+            <div className="line err">
               [ERR] Transmisión abortada ({result.code}).
             </div>
-            <div className='line err final'>
+            <div className="line err final">
               &gt; [ERR] {CONTACT_ERROR_LINES[result.code]}
-              <span className='caret'>_</span>
+              <span className="caret">_</span>
             </div>
             <div style={{ marginTop: 18 }}>
               <button
-                className='btn magenta'
-                type='button'
-                onClick={() => reset(result.fields)}>
+                className="btn magenta"
+                type="button"
+                onClick={() => reset(result.fields)}
+              >
                 REINTENTAR
               </button>
             </div>
@@ -168,11 +173,11 @@ export function ContactForm() {
 
 function TermBar() {
   return (
-    <div className='term-bar'>
-      <span className='dot r'></span>
-      <span className='dot y'></span>
-      <span className='dot g'></span>
-      <span className='term-title'>VAULT-OS // TERMINAL</span>
+    <div className="term-bar">
+      <span className="dot r"></span>
+      <span className="dot y"></span>
+      <span className="dot g"></span>
+      <span className="term-title">VAULT-OS // TERMINAL</span>
     </div>
   );
 }

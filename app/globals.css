@@ -1,12 +1,12 @@
 /* Tailwind without preflight: the Arcade Vault theme was designed on top of
    browser defaults, so preflight's resets would change its look. */
 @layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 
 /* Arcade Vault theme (verbatim port of references/templates/styles.css).
    Lives in the components layer so Tailwind utilities can still override it. */
-@import "./styles/arcade-vault.css" layer(components);
+@import './styles/arcade-vault.css' layer(components);
 
 /* Expose the theme tokens to Tailwind utilities (bg-bg-2, text-cyan, font-pixel…) */
 @theme inline {

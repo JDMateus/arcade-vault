@@ -1,15 +1,19 @@
-"use server";
+'use server';
 
-import { headers } from "next/headers";
-import { Resend } from "resend";
-import { CONTACT_LIMITS, type ContactFields, type ContactState } from "@/lib/contact";
-import { rateLimit } from "@/lib/rate-limit";
+import { headers } from 'next/headers';
+import { Resend } from 'resend';
+import {
+  CONTACT_LIMITS,
+  type ContactFields,
+  type ContactState,
+} from '@/lib/contact';
+import { rateLimit } from '@/lib/rate-limit';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const read = (formData: FormData, key: string) => {
   const value = formData.get(key);
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === 'string' ? value.trim() : '';
 };
 
 function isValid({ name, email, msg }: ContactFields): boolean {
@@ -25,28 +29,32 @@ export async function sendContactMessage(
   formData: FormData,
 ): Promise<ContactState> {
   const fields: ContactFields = {
-    name: read(formData, "name"),
-    email: read(formData, "email"),
-    msg: read(formData, "msg"),
+    name: read(formData, 'name'),
+    email: read(formData, 'email'),
+    msg: read(formData, 'msg'),
   };
 
   // Honeypot: un bot lo rellenó. Éxito falso, no se envía nada.
-  if (read(formData, "website")) {
-    return { status: "success", name: fields.name || "jugador" };
+  if (read(formData, 'website')) {
+    return { status: 'success', name: fields.name || 'jugador' };
   }
 
-  if (!isValid(fields)) return { status: "error", code: "VALIDATION", fields };
+  if (!isValid(fields)) return { status: 'error', code: 'VALIDATION', fields };
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) {
-    console.error("[contacto] Faltan RESEND_API_KEY, CONTACT_TO_EMAIL o CONTACT_FROM_EMAIL");
-    return { status: "error", code: "CONFIG", fields };
+    console.error(
+      '[contacto] Faltan RESEND_API_KEY, CONTACT_TO_EMAIL o CONTACT_FROM_EMAIL',
+    );
+    return { status: 'error', code: 'CONFIG', fields };
   }
 
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!rateLimit(ip)) return { status: "error", code: "RATE_LIMIT", fields };
+  const ip =
+    (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown';
+  if (!rateLimit(ip)) return { status: 'error', code: 'RATE_LIMIT', fields };
 
   try {
     const { error } = await new Resend(apiKey).emails.send({
@@ -57,13 +65,13 @@ export async function sendContactMessage(
       text: `Nombre: ${fields.name}\nCorreo: ${fields.email}\n\n${fields.msg}`,
     });
     if (error) {
-      console.error("[contacto] Resend devolvió error:", error);
-      return { status: "error", code: "SEND_FAILED", fields };
+      console.error('[contacto] Resend devolvió error:', error);
+      return { status: 'error', code: 'SEND_FAILED', fields };
     }
   } catch (err) {
-    console.error("[contacto] Fallo al enviar con Resend:", err);
-    return { status: "error", code: "SEND_FAILED", fields };
+    console.error('[contacto] Fallo al enviar con Resend:', err);
+    return { status: 'error', code: 'SEND_FAILED', fields };
   }
 
-  return { status: "success", name: fields.name };
+  return { status: 'success', name: fields.name };
 }

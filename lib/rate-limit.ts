@@ -1,10 +1,14 @@
-import "server-only";
+import 'server-only';
 
 // Ventana fija en memoria por proceso (no se comparte entre instancias).
 const hits = new Map<string, { count: number; resetAt: number }>();
 
 /** Devuelve true si la petición está permitida. */
-export function rateLimit(key: string, max = 3, windowMs = 10 * 60_000): boolean {
+export function rateLimit(
+  key: string,
+  max = 3,
+  windowMs = 10 * 60_000,
+): boolean {
   const now = Date.now();
   const entry = hits.get(key);
 

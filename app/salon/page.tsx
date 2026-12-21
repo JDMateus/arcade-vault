@@ -1,16 +1,18 @@
-import Link from "next/link";
-import { HallTabs } from "@/components/hall-tabs";
-import { GAMES, getGame } from "@/lib/games";
-import { seededScores } from "@/lib/scores";
+import Link from 'next/link';
+import { HallTabs } from '@/components/hall-tabs';
+import { GAMES, getGame } from '@/lib/games';
+import { seededScores } from '@/lib/scores';
 
 // Lee ?juego= directamente, sin <Suspense>: Next no exige carcasa compartida.
 export const instant = false;
 
-export default async function HallOfFamePage({ searchParams }: PageProps<"/salon">) {
+export default async function HallOfFamePage({
+  searchParams,
+}: PageProps<'/salon'>) {
   const { juego } = await searchParams;
-  const game = (typeof juego === "string" && getGame(juego)) || GAMES[0];
+  const game = (typeof juego === 'string' && getGame(juego)) || GAMES[0];
   const rows = seededScores(game.id.length * 23 + 7, 12);
-  const fmt = (n: number) => n.toLocaleString("es-ES");
+  const fmt = (n: number) => n.toLocaleString('es-ES');
 
   return (
     <div className="av-hall fade-in">
@@ -31,7 +33,14 @@ export default async function HallOfFamePage({ searchParams }: PageProps<"/salon
           <div className="date">{rows[1].date}</div>
         </div>
         <div className="podium-slot gold">
-          <div className="pixel" style={{ fontSize: 9, color: "var(--gold)", letterSpacing: "0.18em" }}>
+          <div
+            className="pixel"
+            style={{
+              fontSize: 9,
+              color: 'var(--gold)',
+              letterSpacing: '0.18em',
+            }}
+          >
             CAMPEÓN
           </div>
           <div className="rank-num" style={{ fontSize: 36, marginTop: 4 }}>
@@ -61,10 +70,13 @@ export default async function HallOfFamePage({ searchParams }: PageProps<"/salon
         {rows.map((r, i) => (
           <div
             key={r.name + i}
-            className={"tr" + (i === 0 ? " top1" : i === 1 ? " top2" : i === 2 ? " top3" : "")}
+            className={
+              'tr' +
+              (i === 0 ? ' top1' : i === 1 ? ' top2' : i === 2 ? ' top3' : '')
+            }
             style={{ animationDelay: `${i * 50}ms` }}
           >
-            <div className="rk">#{String(r.rank).padStart(2, "0")}</div>
+            <div className="rk">#{String(r.rank).padStart(2, '0')}</div>
             <div className="pl">{r.name}</div>
             <div className="sc">{fmt(r.score)}</div>
             <div className="dt">{r.date}</div>
@@ -72,7 +84,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps<"/salon
         ))}
       </div>
 
-      <div style={{ textAlign: "center", marginTop: 32 }}>
+      <div style={{ textAlign: 'center', marginTop: 32 }}>
         <Link href="/biblioteca" className="btn lg">
           VOLVER A LA BIBLIOTECA
         </Link>

@@ -1,9 +1,9 @@
-import Link from "next/link";
-import { FeatureIcon } from "@/components/home/feature-icon";
-import { HomeSilhouettes } from "@/components/home/home-silhouettes";
-import { MiniCard } from "@/components/home/mini-card";
-import { Reveal } from "@/components/home/reveal";
-import { GAMES } from "@/lib/games";
+import Link from 'next/link';
+import { FeatureIcon } from '@/components/home/feature-icon';
+import { HomeSilhouettes } from '@/components/home/home-silhouettes';
+import { MiniCard } from '@/components/home/mini-card';
+import { Reveal } from '@/components/home/reveal';
+import { GAMES } from '@/lib/games';
 import {
   FAQS,
   FEATURES,
@@ -11,9 +11,9 @@ import {
   PRICING_PERKS,
   TICKER,
   TOP_TODAY,
-} from "@/lib/home";
+} from '@/lib/home';
 
-const TOP_CLASS = [" top1", " top2", " top3"];
+const TOP_CLASS = [' top1', ' top2', ' top3'];
 
 export default function Home() {
   return (
@@ -52,14 +52,14 @@ export default function Home() {
 
       {/* Sin JS no hay IntersectionObserver: las secciones se muestran directamente. */}
       <noscript>
-        <style>{".reveal{opacity:1;transform:none}"}</style>
+        <style>{'.reveal{opacity:1;transform:none}'}</style>
       </noscript>
 
       {/* WHY */}
       <Reveal>
         <section className="home-section">
           <div className="section-head">
-            <div className="kicker pixel neon-magenta">{"// 01"}</div>
+            <div className="kicker pixel neon-magenta">{'// 01'}</div>
             <h2 className="section-title">¿POR QUÉ ARCADE VAULT?</h2>
             <div className="section-rule"></div>
           </div>
@@ -67,8 +67,8 @@ export default function Home() {
             {FEATURES.map((f, i) => (
               <div
                 key={f.icon}
-                className={"feature-card " + f.color}
-                style={{ transitionDelay: i * 80 + "ms" }}
+                className={'feature-card ' + f.color}
+                style={{ transitionDelay: i * 80 + 'ms' }}
               >
                 <FeatureIcon kind={f.icon} />
                 <div className="ft-title pixel">{f.title}</div>
@@ -83,7 +83,7 @@ export default function Home() {
       <Reveal>
         <section className="home-section">
           <div className="section-head">
-            <div className="kicker pixel neon-cyan">{"// 02"}</div>
+            <div className="kicker pixel neon-cyan">{'// 02'}</div>
             <h2 className="section-title">JUEGOS DISPONIBLES AHORA</h2>
             <div className="section-rule"></div>
           </div>
@@ -92,7 +92,7 @@ export default function Home() {
               <MiniCard key={g.id} game={g} />
             ))}
           </div>
-          <div style={{ textAlign: "center", marginTop: 24 }}>
+          <div style={{ textAlign: 'center', marginTop: 24 }}>
             <Link href="/biblioteca" className="btn lg">
               VER TODOS LOS JUEGOS →
             </Link>
@@ -108,7 +108,7 @@ export default function Home() {
               <div
                 key={st.u}
                 className="stat-block"
-                style={{ transitionDelay: i * 90 + "ms" }}
+                style={{ transitionDelay: i * 90 + 'ms' }}
               >
                 <div className="stat-n neon-yellow">{st.n}</div>
                 <div className="stat-u pixel">{st.u}</div>
@@ -123,7 +123,7 @@ export default function Home() {
       <Reveal>
         <section className="home-section">
           <div className="section-head">
-            <div className="kicker pixel neon-yellow">{"// 03"}</div>
+            <div className="kicker pixel neon-yellow">{'// 03'}</div>
             <h2 className="section-title">ACTIVIDAD EN VIVO</h2>
             <div className="section-rule"></div>
           </div>
@@ -137,12 +137,12 @@ export default function Home() {
                   <div
                     key={r.player}
                     className="tick-row"
-                    style={{ animationDelay: i * 60 + "ms" }}
+                    style={{ animationDelay: i * 60 + 'ms' }}
                   >
-                    <span className={"tk-p neon-" + r.color}>{r.player}</span>
+                    <span className={'tk-p neon-' + r.color}>{r.player}</span>
                     <span className="tk-mid">▸ {r.game}</span>
                     <span className="tk-s">
-                      +{r.score.toLocaleString("es-ES")}
+                      +{r.score.toLocaleString('es-ES')}
                     </span>
                     <span className="tk-t">{r.ago}</span>
                   </div>
@@ -163,20 +163,20 @@ export default function Home() {
                 {TOP_TODAY.map((r, i) => (
                   <div
                     key={r.rank}
-                    className={"top-row" + (TOP_CLASS[i] ?? "")}
+                    className={'top-row' + (TOP_CLASS[i] ?? '')}
                   >
                     <span className="tp-rk">
-                      #{String(r.rank).padStart(2, "0")}
+                      #{String(r.rank).padStart(2, '0')}
                     </span>
                     <span className="tp-bar">
                       <span
                         className="tp-fill"
-                        style={{ width: 100 - i * 16 + "%" }}
+                        style={{ width: 100 - i * 16 + '%' }}
                       ></span>
                     </span>
                     <span className="tp-p">{r.player}</span>
                     <span className="tp-s">
-                      {r.score.toLocaleString("es-ES")}
+                      {r.score.toLocaleString('es-ES')}
                     </span>
                   </div>
                 ))}
@@ -190,7 +190,7 @@ export default function Home() {
       <Reveal>
         <section className="home-section">
           <div className="section-head">
-            <div className="kicker pixel neon-green">{"// 04"}</div>
+            <div className="kicker pixel neon-green">{'// 04'}</div>
             <h2 className="section-title">PRECIOS</h2>
             <div className="section-rule"></div>
           </div>
@@ -211,7 +211,7 @@ export default function Home() {
               <Link
                 href="/acceso?modo=registro"
                 className="btn xl pulse"
-                style={{ width: "100%" }}
+                style={{ width: '100%' }}
               >
                 EMPEZAR GRATIS →
               </Link>

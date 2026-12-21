@@ -12,19 +12,19 @@ export interface ContactFields {
 }
 
 export type ContactErrorCode =
-  | "VALIDATION" // falta un campo, email inválido o longitud excedida
-  | "RATE_LIMIT" // superó 3 envíos / 10 min
-  | "SEND_FAILED" // Resend devolvió error o lanzó excepción
-  | "CONFIG"; // falta alguna variable de entorno
+  | 'VALIDATION' // falta un campo, email inválido o longitud excedida
+  | 'RATE_LIMIT' // superó 3 envíos / 10 min
+  | 'SEND_FAILED' // Resend devolvió error o lanzó excepción
+  | 'CONFIG'; // falta alguna variable de entorno
 
 export type ContactState =
-  | { status: "idle" }
-  | { status: "success"; name: string }
-  | { status: "error"; code: ContactErrorCode; fields: ContactFields };
+  | { status: 'idle' }
+  | { status: 'success'; name: string }
+  | { status: 'error'; code: ContactErrorCode; fields: ContactFields };
 
 export const CONTACT_ERROR_LINES: Record<ContactErrorCode, string> = {
-  VALIDATION: "DATOS INVÁLIDOS. REVISA NOMBRE, CORREO Y MENSAJE.",
-  RATE_LIMIT: "DEMASIADOS MENSAJES. INTÉNTALO EN UNOS MINUTOS.",
-  SEND_FAILED: "NO SE PUDO TRANSMITIR EL MENSAJE. INTÉNTALO DE NUEVO.",
-  CONFIG: "SERVIDOR DE CORREO NO CONFIGURADO. INTÉNTALO MÁS TARDE.",
+  VALIDATION: 'DATOS INVÁLIDOS. REVISA NOMBRE, CORREO Y MENSAJE.',
+  RATE_LIMIT: 'DEMASIADOS MENSAJES. INTÉNTALO EN UNOS MINUTOS.',
+  SEND_FAILED: 'NO SE PUDO TRANSMITIR EL MENSAJE. INTÉNTALO DE NUEVO.',
+  CONFIG: 'SERVIDOR DE CORREO NO CONFIGURADO. INTÉNTALO MÁS TARDE.',
 };
