@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 // Muestra la sección la primera vez que entra en pantalla (.reveal → .reveal.in).
 export function Reveal({ children }: { children: ReactNode }) {
@@ -24,7 +24,7 @@ export function Reveal({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className={shown ? "reveal in" : "reveal"}>
+    <div ref={ref} className={shown ? 'reveal in' : 'reveal'}>
       {children}
     </div>
   );

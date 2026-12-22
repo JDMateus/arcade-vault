@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useSelectedLayoutSegment } from "next/navigation";
-import { useState } from "react";
+import Link from 'next/link';
+import { useSelectedLayoutSegment } from 'next/navigation';
+import { useState } from 'react';
 
 export function Nav() {
   // Primer segmento de la URL: null en "/", "juegos", "salon", "acceso"…
@@ -10,8 +10,8 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   const section =
-    segment === null ? "inicio" : segment === "juegos" ? "biblioteca" : segment;
-  const cls = (name: string) => (section === name ? "active" : undefined);
+    segment === null ? 'inicio' : segment === 'juegos' ? 'biblioteca' : segment;
+  const cls = (name: string) => (section === name ? 'active' : undefined);
   const close = () => setOpen(false);
 
   return (
@@ -24,14 +24,21 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={cls("inicio")} onClick={close}>
+          <Link href="/" className={cls('inicio')} onClick={close}>
             Inicio
           </Link>
-          <Link href="/biblioteca" className={cls("biblioteca")} onClick={close}>
+          <Link
+            href="/biblioteca"
+            className={cls('biblioteca')}
+            onClick={close}
+          >
             Biblioteca
           </Link>
-          <Link href="/salon" className={cls("salon")} onClick={close}>
+          <Link href="/salon" className={cls('salon')} onClick={close}>
             Salón de la Fama
+          </Link>
+          <Link href="/acerca-de" className={cls('acerca-de')} onClick={close}>
+            Acerca de
           </Link>
         </div>
         <div className="spacer"></div>
@@ -53,25 +60,45 @@ export function Nav() {
         </button>
       </nav>
 
-      <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={close}></div>
-      <aside className={"av-mobile-panel" + (open ? " open" : "")} aria-hidden={!open} inert={!open}>
-        <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
+      <div
+        className={'av-mobile-backdrop' + (open ? ' open' : '')}
+        onClick={close}
+      ></div>
+      <aside
+        className={'av-mobile-panel' + (open ? ' open' : '')}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div
+          className="pixel neon-cyan"
+          style={{ fontSize: 11, marginBottom: 16 }}
+        >
           MENÚ
         </div>
-        <Link href="/" className={cls("inicio")} onClick={close}>
+        <Link href="/" className={cls('inicio')} onClick={close}>
           Inicio
         </Link>
-        <Link href="/biblioteca" className={cls("biblioteca")} onClick={close}>
+        <Link href="/biblioteca" className={cls('biblioteca')} onClick={close}>
           Biblioteca
         </Link>
-        <Link href="/salon" className={cls("salon")} onClick={close}>
+        <Link href="/salon" className={cls('salon')} onClick={close}>
           Salón de la Fama
         </Link>
-        <Link href="/acceso" className={cls("acceso")} onClick={close}>
+        <Link href="/acerca-de" className={cls('acerca-de')} onClick={close}>
+          Acerca de
+        </Link>
+        <Link href="/acceso" className={cls('acceso')} onClick={close}>
           Iniciar Sesión
         </Link>
         <div style={{ flex: 1 }}></div>
-        <div className="pixel" style={{ fontSize: 9, color: "var(--ink-faint)", letterSpacing: "0.16em" }}>
+        <div
+          className="pixel"
+          style={{
+            fontSize: 9,
+            color: 'var(--ink-faint)',
+            letterSpacing: '0.16em',
+          }}
+        >
           CRÉDITOS · 03
         </div>
       </aside>

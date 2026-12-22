@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useRef, type MouseEvent } from "react";
-import type { Game } from "@/lib/games";
+import Link from 'next/link';
+import { useRef, type MouseEvent } from 'react';
+import type { Game } from '@/lib/games';
 
-const BTN_COLOR: Record<Game["color"], string> = {
-  cyan: "",
-  green: "",
-  magenta: "magenta",
-  yellow: "yellow",
+const BTN_COLOR: Record<Game['color'], string> = {
+  cyan: '',
+  green: '',
+  magenta: 'magenta',
+  yellow: 'yellow',
 };
 
 export function GameCard({ game }: { game: Game }) {
@@ -25,7 +25,7 @@ export function GameCard({ game }: { game: Game }) {
   const onLeave = () => {
     const el = tiltRef.current;
     if (!el) return;
-    el.style.transform = "";
+    el.style.transform = '';
   };
 
   return (
@@ -37,7 +37,7 @@ export function GameCard({ game }: { game: Game }) {
       onMouseLeave={onLeave}
     >
       <div className="cover">
-        <div className={"cover-bg " + game.cover}></div>
+        <div className={'cover-bg ' + game.cover}></div>
         <div className="label">{game.cat}</div>
       </div>
       <div className="meta">
@@ -46,10 +46,10 @@ export function GameCard({ game }: { game: Game }) {
         <div className="row">
           <div className="score-badge">
             <span>MEJOR PUNTUACIÓN</span>
-            <b>{game.best.toLocaleString("es-ES")}</b>
+            <b>{game.best.toLocaleString('es-ES')}</b>
           </div>
           {/* Toda la tarjeta es el enlace; un <a> anidado no es HTML válido. */}
-          <span className={("btn " + BTN_COLOR[game.color]).trim()}>JUGAR</span>
+          <span className={('btn ' + BTN_COLOR[game.color]).trim()}>JUGAR</span>
         </div>
       </div>
     </Link>

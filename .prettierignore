@@ -1,0 +1,14 @@
+# Reference material and third-party skills, not part of the app.
+references/
+.agents/
+.claude/skills/
+
+# Generated lockfiles
+package-lock.json
+skills-lock.json
+
+# Only code, CSS and JSON are formatted.
+*.md
+*.html
+*.yml
+*.yaml
