@@ -1,6 +1,6 @@
 # SPEC 04 — Integración base de Supabase con Next.js
 
-> **Estado:** Aeobado
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01, SPEC 03
 > **Fecha:** 2026-12-22
 > **Objetivo:** Conectar la app de Next.js con el proyecto de Supabase mediante clientes de navegador y servidor, y comprobar la conexión con un endpoint `/api/salud`.
