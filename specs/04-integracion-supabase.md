@@ -1,6 +1,6 @@
 # SPEC 04 — Integración base de Supabase con Next.js
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 03
 > **Fecha:** 2026-12-22
 > **Objetivo:** Conectar la app de Next.js con el proyecto de Supabase mediante clientes de navegador y servidor, y comprobar la conexión con un endpoint `/api/salud`.
@@ -85,20 +85,20 @@ Convenciones:
 
 ## Criterios de aceptación
 
-- [ ] `package.json` incluye `@supabase/supabase-js` y `@supabase/ssr`.
-- [ ] Con las variables correctas, `GET /api/salud` devuelve 200 y `{ "status": "ok" }`.
-- [ ] Sin `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, devuelve 503 con código `CONFIG`.
-- [ ] Con una clave publicable inválida, devuelve 503 con código `CONFIG`.
-- [ ] Con una URL que apunta a un host inexistente, devuelve 503 con código `UNREACHABLE`.
-- [ ] La respuesta de `/api/salud` nunca contiene la URL, la clave ni el mensaje de error original.
-- [ ] Tras `npm run build` y `npm run start`, cambiar de red disponible a sin red cambia la respuesta de `/api/salud` sin recompilar.
-- [ ] Sin las variables de Supabase, `npm run build` termina y `/`, `/biblioteca`, `/salon`, `/acceso` y `/acerca-de` cargan con normalidad.
-- [ ] `createClient()` de `lib/supabase/client.ts`, llamado temporalmente desde un Client Component, no lanza errores en la consola del navegador. La llamada se retira después.
-- [ ] `createClient()` de `lib/supabase/server.ts`, llamado temporalmente desde un Route Handler, no lanza errores. La llamada se retira después.
-- [ ] `.env.example` documenta las dos variables sin valores reales y `.env.local` no está versionado.
-- [ ] `SUPABASE_DB_PASSWORD` no se lee en ningún archivo de `app/`, `components/` ni `lib/`.
-- [ ] El proyecto de Supabase sigue sin tablas en `public` y sin migraciones.
-- [ ] `npm run build` y `npm run lint` terminan sin errores.
+- [x] `package.json` incluye `@supabase/supabase-js` y `@supabase/ssr`.
+- [x] Con las variables correctas, `GET /api/salud` devuelve 200 y `{ "status": "ok" }`.
+- [x] Sin `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, devuelve 503 con código `CONFIG`.
+- [x] Con una clave publicable inválida, devuelve 503 con código `CONFIG`.
+- [x] Con una URL que apunta a un host inexistente, devuelve 503 con código `UNREACHABLE`.
+- [x] La respuesta de `/api/salud` nunca contiene la URL, la clave ni el mensaje de error original.
+- [x] Tras `npm run build` y `npm run start`, cambiar de red disponible a sin red cambia la respuesta de `/api/salud` sin recompilar.
+- [x] Sin las variables de Supabase, `npm run build` termina y `/`, `/biblioteca`, `/salon`, `/acceso` y `/acerca-de` cargan con normalidad.
+- [x] `createClient()` de `lib/supabase/client.ts`, llamado temporalmente desde un Client Component, no lanza errores en la consola del navegador. La llamada se retira después.
+- [x] `createClient()` de `lib/supabase/server.ts`, llamado temporalmente desde un Route Handler, no lanza errores. La llamada se retira después.
+- [x] `.env.example` documenta las dos variables sin valores reales y `.env.local` no está versionado.
+- [x] `SUPABASE_DB_PASSWORD` no se lee en ningún archivo de `app/`, `components/` ni `lib/`.
+- [x] El proyecto de Supabase sigue sin tablas en `public` y sin migraciones.
+- [x] `npm run build` y `npm run lint` terminan sin errores.
 
 ## Decisiones
 
